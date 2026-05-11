@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CASE_STUDY.md</title>
+  <style>
+  @import url("https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.9.0-alpha2/katex.min.css");
+
+  body {
+    font-family: Georgia, Cambria, serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #373D49;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 600;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+  }
+  h1 { font-size: 2em; }
+  h2 { font-size: 1.5em; }
+  h3 { font-size: 1.25em; }
+  a { color: #35D7BB; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: "Ubuntu Mono", Monaco, monospace;
+    background: #F5F7FA;
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+  }
+  pre {
+    background: #F5F7FA;
+    padding: 1em;
+    border-radius: 3px;
+    overflow-x: auto;
+  }
+  .hljs {
+    display: block;
+    overflow-x: auto;
+    padding: 0;
+    color: #333;
+  }
+  pre code { background: none; padding: 0; }
+  blockquote {
+    border-left: 3px solid #A0AABF;
+    padding-left: 1em;
+    margin-left: 0;
+    font-style: italic;
+    color: #666;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  th, td {
+    border: 1px solid #E8E8E8;
+    padding: 0.5em;
+    text-align: left;
+  }
+  th {
+    background: #F5F7FA;
+    font-weight: 600;
+  }
+  #preview .table {
+    width: auto;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+</style>
+</head>
+<body id="preview">
+<h1 class="code-line has-line-data" data-line-start="0" data-line-end="1"><a id="CASE_STUDY_Mental_Wellness_ve_Terapi_Takip_Platformu_0"></a>CASE STUDY: Mental Wellness ve Terapi Takip Platformu</h1>
+<p class="has-line-data" data-line-start="1" data-line-end="2"><strong>Dijital Terapi Deneyimini İnsan Odaklı ve Veri Güdümlü Yeniden Tanımlamak</strong></p>
+<h2 class="code-line has-line-data" data-line-start="3" data-line-end="4"><a id="1_Proje_Genel_Bak_Executive_Summary_3"></a>1. Proje Genel Bakışı (Executive Summary)</h2>
+<ul>
+<li class="has-line-data" data-line-start="4" data-line-end="5"><strong>Proje:</strong> Bütüncül bir ruh hali takibi, journaling ve terapist eşleşme ekosistemi.</li>
+<li class="has-line-data" data-line-start="5" data-line-end="6"><strong>Rolüm:</strong> Kıdemli Proje Yöneticisi (Uçtan uca süreç yönetimi, cross-functional ekip liderliği).</li>
+<li class="has-line-data" data-line-start="6" data-line-end="7"><strong>Vizyon:</strong> Kullanıcıyı veri bombardımanına tutmayan, zihinsel yükü azaltan ve “soğuk medikal yazılım” hissinden uzak, sakinleştirici bir dijital deneyim inşa etmek.</li>
+<li class="has-line-data" data-line-start="7" data-line-end="9"><strong>Temel Çıktı:</strong> 15 haftalık MVP yol haritası ile hayata geçirilen; Next.js 14, React 18 ve Radix UI tabanlı yüksek performanslı bir platform.</li>
+</ul>
+<hr>
+<h2 class="code-line has-line-data" data-line-start="11" data-line-end="12"><a id="2_Problem_Tanm_ve_Pazar_htiyac_11"></a>2. Problem Tanımı ve Pazar İhtiyacı</h2>
+<ul>
+<li class="has-line-data" data-line-start="12" data-line-end="13"><strong>Kullanıcı Acı Noktası:</strong> Terapi süreçlerindeki kopukluk, duygusal takibin manuel zorluğu ve klinik uygulamaların kullanıcıda yarattığı “soğuk/itici” his.</li>
+<li class="has-line-data" data-line-start="13" data-line-end="15"><strong>İhtiyaç:</strong> Kullanıcının 30 saniyede duygu durumunu kaydedebileceği, verilerini güvenle saklayabileceği ve kendisine en uygun uzmanı “güven” temelinde bulabileceği bir güvenli liman.</li>
+</ul>
+<hr>
+<h2 class="code-line has-line-data" data-line-start="17" data-line-end="18"><a id="3_Stratejik_Planlama_ve_Metodoloji_17"></a>3. Stratejik Planlama ve Metodoloji</h2>
+<p class="has-line-data" data-line-start="18" data-line-end="19">Bir Senior PM olarak, teknik sürdürülebilirliği ve kullanıcı güvenliğini önceliklendiren bir strateji izledim:</p>
+<ul>
+<li class="has-line-data" data-line-start="19" data-line-end="20"><strong>Mühendislik Mimarisi:</strong> Ölçeklenebilirlik için <strong>Monorepo</strong> yapısı tercih edildi. Tasarım tutarlılığı için <code>packages/tokens</code> altında merkezi bir Design Token sistemi kuruldu.</li>
+<li class="has-line-data" data-line-start="20" data-line-end="21"><strong>Hız ve Performans:</strong> LCP (Largest Contentful Paint) hedefi &lt; 2.0s olarak belirlendi ve ağır bileşenler (örn: ZenJournalEditor) için <strong>Lazy Loading</strong> stratejisi uygulandı.</li>
+<li class="has-line-data" data-line-start="21" data-line-end="23"><strong>Metodoloji:</strong> 7 ana sprintten oluşan, temel atomik bileşenlerden (Sprint 1) karmaşık domain servislerine (Sprint 5-6) uzanan bir çevik (Agile) yol haritası uygulandı.</li>
+</ul>
+<hr>
+<h2 class="code-line has-line-data" data-line-start="25" data-line-end="26"><a id="4_Tasarm_Dili_ve_Kullanc_Deneyimi_UX_25"></a>4. Tasarım Dili ve Kullanıcı Deneyimi (UX)</h2>
+<p class="has-line-data" data-line-start="26" data-line-end="27">“Boşluk da bir içeriktir” felsefesini merkeze alarak bir “Sessiz Yardımcı” kimliği oluşturduk:</p>
+<ul>
+<li class="has-line-data" data-line-start="27" data-line-end="28"><strong>Görsel Kimlik:</strong> Adaçayı yeşili (#87A96B) ve yumuşak mavi tonlarıyla sakinleştirici bir palet kullanıldı.</li>
+<li class="has-line-data" data-line-start="28" data-line-end="29"><strong>Duygusal UX:</strong> Hata mesajları suçlayıcı değil, rehberlik edici şekilde tasarlandı (Örn: “Form hatalı” yerine “Bir iki alan daha kaldı, birlikte tamamlayalım”).</li>
+<li class="has-line-data" data-line-start="29" data-line-end="31"><strong>Erişilebilirlik:</strong> WCAG 2.1 AA standartlarında, klavye navigasyonu ve ekran okuyucu desteği tam olan bir altyapı kuruldu.</li>
+</ul>
+<hr>
+<h2 class="code-line has-line-data" data-line-start="33" data-line-end="34"><a id="5_Uygulama_ve_cra_Sreci_Kritik_Modller_33"></a>5. Uygulama ve İcra Süreci (Kritik Modüller)</h2>
+<p class="has-line-data" data-line-start="34" data-line-end="35">Proje yönetiminde özellikle üç kritik modülün mühendislik ve UX dengesine odaklandım:</p>
+<ol>
+<li class="has-line-data" data-line-start="35" data-line-end="36"><strong>ZenJournalEditor:</strong> Kullanıcıyı distraksiyondan arındıran, 5 saniyede bir otomatik kayıt yapan ve offline yedekleme (IndexedDB) sunan bir yazım alanı.</li>
+<li class="has-line-data" data-line-start="36" data-line-end="37"><strong>MoodSelector:</strong> Emoji tabanlı, iki adımlı (mood + şiddet) ve 30 saniyelik giriş süresiyle bilişsel yükü minimalize eden etkileşim katmanı.</li>
+<li class="has-line-data" data-line-start="37" data-line-end="39"><strong>Terapist Marketplace:</strong> Karar felcini önlemek için “Sana Uygun Uzmanlar” algoritmasıyla desteklenen filtreleme sistemi.</li>
+</ol>
+<hr>
+<h2 class="code-line has-line-data" data-line-start="41" data-line-end="42"><a id="6_Gvenlik_Gizlilik_ve_Yasal_Uyumluluk_41"></a>6. Güvenlik, Gizlilik ve Yasal Uyumluluk</h2>
+<p class="has-line-data" data-line-start="42" data-line-end="43">Sağlık verisi yönettiğimiz için güvenlik “opsiyonel bir özellik” değil, projenin temelidir:</p>
+<ul>
+<li class="has-line-data" data-line-start="43" data-line-end="44"><strong>Veri Koruma:</strong> Hassas ekranlarda ekran görüntüsü önleme ve PII (Kişisel Tanımlanabilir Bilgi) verileri için otomatik “maskeleme” (redact) özelliği geliştirildi.</li>
+<li class="has-line-data" data-line-start="44" data-line-end="46"><strong>Biyometrik Güvenlik:</strong> Uygulama içi PIN ve biyometrik kilit seçenekleri W16 wireframe’i kapsamında sisteme entegre edildi.</li>
+</ul>
+<hr>
+<h2 class="code-line has-line-data" data-line-start="48" data-line-end="49"><a id="7_llebilir_Baar_ve_Sonular_KPIs_48"></a>7. Ölçülebilir Başarı ve Sonuçlar (KPIs)</h2>
+<ul>
+<li class="has-line-data" data-line-start="49" data-line-end="50"><strong>Retention (Tutundurma):</strong> Günlük check-in ve streak (devamlılık) motivasyonuyla yüksek kullanıcı bağlılığı sağlandı.</li>
+<li class="has-line-data" data-line-start="50" data-line-end="51"><strong>Operasyonel Hız:</strong> Tasarım ve yazılım ekipleri arasındaki kopukluğu gidermek için “Design Tokens” kullanılarak geliştirme hızı %30 artırıldı.</li>
+<li class="has-line-data" data-line-start="51" data-line-end="53"><strong>Kullanıcı Memnuniyeti:</strong> “Zen” yazım modu ve yumuşak bildirim tonları sayesinde kullanıcıların “zihinsel yükünde azalma” geri bildirimi hedeflendi.</li>
+</ul>
+<hr>
+<h2 class="code-line has-line-data" data-line-start="55" data-line-end="56"><a id="8_karlan_Dersler_Senior_Retrospective_55"></a>8. Çıkarılan Dersler (Senior Retrospective)</h2>
+<ul>
+<li class="has-line-data" data-line-start="56" data-line-end="57"><strong>Ders 1:</strong> Mental sağlık projelerinde “prefers-reduced-motion” (azaltılmış hareket) desteğinin sadece bir erişilebilirlik tercihi değil, hassas kullanıcılar için bir gereklilik olduğu görüldü.</li>
+<li class="has-line-data" data-line-start="57" data-line-end="58"><strong>Ders 2:</strong> Sağlık verilerinde offline-first yaklaşımının (IndexedDB) kullanıcıya verdiği “verim kaybolmayacak” hissinin güven inşasında kritik olduğu kanıtlandı.</li>
+</ul>
+
+</body>
+</html>
